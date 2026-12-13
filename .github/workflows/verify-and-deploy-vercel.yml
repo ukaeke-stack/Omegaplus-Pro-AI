@@ -28,8 +28,8 @@ jobs:
         run: |
           set -euo pipefail
           find . -path './node_modules' -prune -o -path './public/app-1.5.3.js' -prune -o -path './public/app-1.5.4.js' -prune -o -name '*.js' -type f -print0 | xargs -0 -n1 node --check
-      - name: Run Snap Predict regression tests
-        run: node --test test/snap-image-matching.test.js
+      - name: Run complete Node test suite
+        run: npm test
 
   deploy-production:
     name: Deploy tested build to Vercel Production
@@ -49,7 +49,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install pinned Vercel CLI
-        run: npm install --global "vercel@${VERCEL_CLI_VERSION}"
+        run: npm install --global "vercel@\${VERCEL_CLI_VERSION}"
       - name: Verify Vercel deployment credential
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
